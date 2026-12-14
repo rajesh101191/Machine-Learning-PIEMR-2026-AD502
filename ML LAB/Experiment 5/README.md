@@ -1,535 +1,251 @@
-# Experiment 10: Probabilistic Classification using Bayesian Learning
+# Machine Learning Laboratory (AD502)
 
-## Aim
+## Experiment 05 – Probabilistic Classification using Bayesian Learning
 
-To implement Probabilistic Classification using the Gaussian Naive Bayes Algorithm on the Diabetes Dataset and predict whether a patient is diabetic or non-diabetic.
+![Python](https://img.shields.io/badge/Python-3.x-blue)
+![Scikit-learn](https://img.shields.io/badge/Library-Scikit--learn-orange)
+![Algorithm](https://img.shields.io/badge/Algorithm-Naive%20Bayes-green)
+![Learning](https://img.shields.io/badge/Learning-Supervised-blue)
+![Level](https://img.shields.io/badge/Level-Intermediate-yellow)
 
----
+## **Aim**
 
-## Software Required
+To implement probabilistic classification using the Gaussian Naive Bayes algorithm on the Diabetes Dataset and predict whether a patient is diabetic or non-diabetic.
 
-* Python 3.x
-* Pandas
-* NumPy
-* Matplotlib
-* Seaborn
-* Scikit-learn
+## **Learning Outcomes**
 
----
+After completing this experiment, students will be able to:
 
-## Libraries Used
+- Explain Bayes' theorem and probabilistic classification.
+- Understand the working principles of the Naive Bayes algorithm.
+- Perform exploratory data analysis and feature correlation analysis.
+- Implement Gaussian Naive Bayes using Scikit-learn.
+- Evaluate model performance using classification metrics.
+- Interpret posterior probabilities and classification results.
+- Analyse the advantages and limitations of Bayesian classification.
+
+**Bloom's Taxonomy Levels:** BL2 – Understand, BL3 – Apply, BL4 – Analyse, BL5 – Evaluate.
+
+## **Prerequisites**
+
+- Basic Python programming
+- NumPy and Pandas
+- Probability and statistics
+- Conditional probability and Bayes' theorem
+- Gaussian distribution
+- Fundamentals of supervised learning
+
+## **Libraries Required**
+
+| Library | Purpose |
+|---|---|
+| NumPy | Numerical computation |
+| Pandas | Data manipulation and analysis |
+| Matplotlib | Data and result visualization |
+| Seaborn | Statistical visualization |
+| Scikit-learn | Classification and performance evaluation |
+
+Install the required libraries:
+
+```bash
+pip install numpy pandas matplotlib seaborn scikit-learn notebook
+```
+
+## **Dataset**
+
+**Diabetes Dataset (`diabetes.csv`)**
+
+The dataset contains medical and demographic attributes used for binary classification of diabetes outcomes.
+
+| Feature | Description |
+|---|---|
+| `Pregnancies` | Number of pregnancies |
+| `Glucose` | Blood glucose level |
+| `BloodPressure` | Blood pressure |
+| `SkinThickness` | Skin fold thickness |
+| `Insulin` | Insulin level |
+| `BMI` | Body mass index |
+| `DiabetesPedigreeFunction` | Diabetes inheritance score |
+| `Age` | Age of the patient |
+| `Outcome` | 0 = Non-diabetic, 1 = Diabetic |
+
+Place the dataset in the same directory as the Jupyter Notebook.
 
 ```python
-import pandas as pd
-import numpy as np
-
-import matplotlib.pyplot as plt
-import seaborn as sns
-
-from sklearn.model_selection import train_test_split
-from sklearn.naive_bayes import GaussianNB
-
-from sklearn.metrics import accuracy_score
-from sklearn.metrics import confusion_matrix
-from sklearn.metrics import classification_report
+df = pd.read_csv("diabetes.csv")
 ```
 
----
+## **Topics Covered**
 
-## Theory
+| Topic | Functions and Concepts |
+|---|---|
+| Bayesian Learning | Bayes' theorem and conditional probability |
+| Probabilistic Classification | Prior, likelihood and posterior probability |
+| Data Exploration | `head()`, `shape`, `columns`, `info()` |
+| Data Visualization | `histplot()`, `countplot()` |
+| Correlation Analysis | `corr()`, `heatmap()` |
+| Feature Selection | Input features and target variable |
+| Dataset Splitting | `train_test_split()` |
+| Model Training | `GaussianNB()`, `fit()` |
+| Classification | `predict()` |
+| Model Evaluation | `accuracy_score()`, `confusion_matrix()` |
+| Classification Metrics | `classification_report()` |
+| Probability Prediction | `predict_proba()` |
+| Result Visualization | Actual versus predicted outcomes |
 
-### What is Bayesian Learning?
+## **Experiment Workflow**
 
-Bayesian Learning is a probabilistic machine learning approach based on Bayes' Theorem. It uses prior knowledge and observed evidence to calculate the probability of an event.
-
-Bayes' Theorem:
-
-Where:
-
-| Term   | Meaning               |
-| ------ | --------------------- |
-| P(A)   | Prior Probability     |
-| P(B)   | Evidence Probability  |
-| P(B|A) | Likelihood            |
-| P(A|B) | Posterior Probability |
-
----
-
-## What is Naive Bayes?
-
-Naive Bayes is a supervised classification algorithm based on Bayes' Theorem.
-
-It is called "Naive" because it assumes that all features are independent of each other.
-
-Despite this assumption, it performs remarkably well on many real-world classification problems.
-
----
-
-## Objectives
-
-1. Load and explore the Diabetes Dataset.
-2. Visualize important medical features.
-3. Split the dataset into training and testing sets.
-4. Train a Gaussian Naive Bayes classifier.
-5. Predict diabetic outcomes.
-6. Evaluate model performance.
-7. Analyze probability-based predictions.
-
----
-
-## Dataset Description
-
-The Diabetes Dataset contains medical information used to predict diabetes.
-
-### Features
-
-| Feature                  | Description                    |
-| ------------------------ | ------------------------------ |
-| Pregnancies              | Number of pregnancies          |
-| Glucose                  | Blood glucose level            |
-| BloodPressure            | Blood pressure                 |
-| SkinThickness            | Skin fold thickness            |
-| Insulin                  | Insulin level                  |
-| BMI                      | Body Mass Index                |
-| DiabetesPedigreeFunction | Diabetes inheritance score     |
-| Age                      | Age of patient                 |
-| Outcome                  | 0 = Non-Diabetic, 1 = Diabetic |
-
----
-
-## Methodology
-
-### Step 1: Load Dataset
-
-Read the dataset from the local system.
-
-```python
-path = r"C:\Users\rjesh\diabetes.csv"
-
-df = pd.read_csv(path)
-
-print(df.head())
+```mermaid
+flowchart TD
+    A[Diabetes Dataset] --> B[Data Exploration]
+    B --> C[Statistical Visualization]
+    C --> D[Feature Correlation Analysis]
+    D --> E[Feature and Target Separation]
+    E --> F[Training and Testing Split]
+    F --> G[Gaussian Naive Bayes Classifier]
+    G --> H[Model Training]
+    H --> I[Classification and Probability Prediction]
+    I --> J[Performance Evaluation]
+    J --> K[Result Visualization]
 ```
 
----
+## **Model Configuration**
 
-### Step 2: Explore Dataset
+| Parameter | Configuration |
+|---|---|
+| Algorithm | Gaussian Naive Bayes |
+| Learning Type | Supervised Learning |
+| Classification Type | Binary Classification |
+| Distribution Assumption | Gaussian |
+| Input Features | 8 |
+| Target Variable | Outcome |
+| Training Dataset | 80% |
+| Testing Dataset | 20% |
+| Random State | 42 |
+| Evaluation Metrics | Accuracy, precision, recall and F1-score |
 
-Display dataset dimensions.
+## **Why Gaussian Naive Bayes?**
 
-```python
-print(df.shape)
-```
+Gaussian Naive Bayes is used because the dataset contains numerical features. The algorithm estimates class-conditional probabilities by assuming that each feature follows a Gaussian distribution within each class.
 
-Display column names.
+It also assumes that the features are conditionally independent given the class label.
 
-```python
-print(df.columns)
-```
+## **Performance Evaluation**
 
-Display dataset information.
+| Metric | Purpose |
+|---|---|
+| Accuracy | Measures overall prediction correctness |
+| Precision | Measures correctness of positive predictions |
+| Recall | Measures identification of actual diabetic samples |
+| F1-Score | Measures the balance between precision and recall |
+| Confusion Matrix | Displays correct and incorrect classifications |
+| Support | Represents the number of actual samples in each class |
 
-```python
-print(df.info())
-```
+## **Practical Implementation**
 
-### Observation
+[Open Experiment 05 – Jupyter Notebook](./Probalistic%20Classification%20by%20Bayesian%20Learning.ipynb)
 
-* Dataset contains medical records.
-* Outcome is the target variable.
-* Most attributes are numerical.
+Students can execute the notebook using:
 
----
+- [Jupyter Notebook](https://jupyter.org/)
+- [Google Colab](https://colab.research.google.com/)
 
-## Step 3: Data Visualization
+Execute all cells sequentially and interpret the generated outputs.
 
-### Glucose Distribution
+## **Expected Outputs**
 
-```python
-sns.histplot(
-    df['Glucose'],
-    bins=30,
-    kde=True
-)
-```
+- Dataset information and feature details
+- Glucose distribution histogram
+- BMI distribution histogram
+- Age distribution histogram
+- Diabetes outcome distribution
+- Feature correlation heatmap
+- Classification accuracy
+- Confusion matrix heatmap
+- Classification report
+- Class-wise prediction probabilities
+- Actual versus predicted diabetes outcomes
 
-### Observation
+## **Probability Prediction**
 
-Shows the distribution of blood glucose levels among patients.
-
----
-
-### BMI Distribution
-
-```python
-sns.histplot(
-    df['BMI'],
-    bins=30,
-    kde=True
-)
-```
-
-### Observation
-
-Displays body mass index distribution.
-
----
-
-### Age Distribution
-
-```python
-sns.histplot(
-    df['Age'],
-    bins=30,
-    kde=True
-)
-```
-
-### Observation
-
-Shows age variation within the dataset.
-
----
-
-### Outcome Distribution
-
-```python
-sns.countplot(
-    x=df['Outcome']
-)
-```
-
-### Observation
-
-Displays the number of diabetic and non-diabetic patients.
-
----
-
-### Correlation Heatmap
-
-```python
-sns.heatmap(
-    df.corr(),
-    annot=True,
-    cmap='coolwarm'
-)
-```
-
-### Observation
-
-Helps identify relationships among medical features.
-
----
-
-## Step 4: Split Features and Target
-
-### Feature Matrix
-
-```python
-X = df.drop('Outcome', axis=1)
-```
-
-### Target Variable
-
-```python
-y = df['Outcome']
-```
-
----
-
-## Step 5: Train-Test Split
-
-Split dataset into training and testing sets.
-
-```python
-X_train, X_test, y_train, y_test = train_test_split(
-    X,
-    y,
-    test_size=0.2,
-    random_state=42
-)
-```
-
-### Parameter Description
-
-| Parameter       | Meaning              |
-| --------------- | -------------------- |
-| test_size=0.2   | 20% testing data     |
-| random_state=42 | Reproducible results |
-
----
-
-## Step 6: Create Bayesian Model
-
-### Algorithm Used
-
-Gaussian Naive Bayes
-
-```python
-model = GaussianNB()
-```
-
-### Why GaussianNB?
-
-Because:
-
-* Dataset contains continuous numerical features.
-* Assumes Gaussian (normal) distribution.
-* Suitable for medical datasets.
-
----
-
-## Step 7: Train Model
-
-```python
-model.fit(X_train, y_train)
-```
-
-The classifier learns probability distributions from the training data.
-
----
-
-## Step 8: Predictions
-
-```python
-y_pred = model.predict(X_test)
-```
-
-The trained model predicts whether a patient is diabetic or non-diabetic.
-
----
-
-## Step 9: Accuracy Calculation
-
-### Formula
-
-Accuracy is calculated as:
-
-```text
-Accuracy =
-Correct Predictions
--------------------
-Total Predictions
-```
-
-Implementation:
-
-```python
-accuracy = accuracy_score(
-    y_test,
-    y_pred
-)
-
-print("Accuracy:", accuracy)
-```
-
----
-
-## Step 10: Confusion Matrix
-
-Generate confusion matrix.
-
-```python
-cm = confusion_matrix(
-    y_test,
-    y_pred
-)
-```
-
-Visualize:
-
-```python
-sns.heatmap(
-    cm,
-    annot=True,
-    fmt='d',
-    cmap='Blues'
-)
-```
-
-### Interpretation
-
-| Actual | Predicted | Meaning        |
-| ------ | --------- | -------------- |
-| 0      | 0         | True Negative  |
-| 0      | 1         | False Positive |
-| 1      | 0         | False Negative |
-| 1      | 1         | True Positive  |
-
----
-
-## Step 11: Classification Report
-
-Generate detailed evaluation metrics.
-
-```python
-print(
-    classification_report(
-        y_test,
-        y_pred
-    )
-)
-```
-
-### Metrics Included
-
-* Precision
-* Recall
-* F1 Score
-* Support
-
----
-
-## Step 12: Probability Prediction
-
-One major advantage of Naive Bayes is probability estimation.
+Unlike classifiers that only provide class labels, Gaussian Naive Bayes also estimates class-wise probabilities using:
 
 ```python
 probabilities = model.predict_proba(X_test)
-
 print(probabilities[:5])
 ```
 
-Example Output:
+Example output:
 
 ```text
-[0.85 0.15]
+[0.85, 0.15]
 ```
 
-Interpretation:
+| Class | Estimated Probability |
+|---|---|
+| Non-diabetic | 85% |
+| Diabetic | 15% |
 
-* 85% probability = Non-Diabetic
-* 15% probability = Diabetic
+These values represent model-estimated probabilities and should not be interpreted as clinically validated risk estimates.
 
-This makes predictions more interpretable.
+## **Practice Exercises**
 
----
+- Explain the role of prior, likelihood and posterior probability.
+- Analyse the correlation between glucose, BMI and diabetes outcomes.
+- Identify missing values and medically implausible zero values.
+- Compare model performance before and after data preprocessing.
+- Evaluate model performance using 5-fold cross-validation.
+- Generate and interpret the ROC curve and AUC score.
+- Compare Gaussian Naive Bayes with KNN and Decision Tree classifiers.
+- Analyse the effect of correlated features on Naive Bayes classification.
 
-## Step 13: Visualize Prediction Results
+## **Expected Outcome**
 
-```python
-plt.figure(figsize=(10,5))
+Students will develop practical skills in probability-based machine learning, Bayesian classification, model evaluation and interpretation of classification probabilities.
 
-plt.plot(
-    y_test.values[:30],
-    label='Actual',
-    marker='o'
-)
+## **Real-World Applications**
 
-plt.plot(
-    y_pred[:30],
-    label='Predicted',
-    marker='x'
-)
+- Healthcare predictive analytics
+- Disease risk classification research
+- Email spam detection
+- Sentiment analysis
+- Document classification
+- Fraud detection
+- Intelligent decision-support systems
 
-plt.legend()
-plt.show()
-```
+**Note:** This experiment is intended for educational purposes and is not a clinically validated diagnostic system.
 
-### Observation
+## **References**
 
-The graph compares actual outcomes with predicted outcomes.
+- [Scikit-learn – Naive Bayes](https://scikit-learn.org/stable/modules/naive_bayes.html)
+- [Scikit-learn – GaussianNB](https://scikit-learn.org/stable/modules/generated/sklearn.naive_bayes.GaussianNB.html)
+- [Scikit-learn – Classification Metrics](https://scikit-learn.org/stable/modules/model_evaluation.html)
+- [Pandas Documentation](https://pandas.pydata.org/docs/)
+- [NumPy Documentation](https://numpy.org/doc/stable/)
+- [Matplotlib Documentation](https://matplotlib.org/stable/)
+- [Seaborn Documentation](https://seaborn.pydata.org/)
 
-Closer overlap indicates better classification performance.
+## **Acknowledgement**
 
----
+The official documentation and open-source educational resources provided by the Scikit-learn, NumPy, Pandas, Matplotlib and Seaborn communities are acknowledged for supporting this laboratory experiment.
 
-## Results
+The experiment documentation, learning outcomes, visualizations and supplementary practice exercises have been structured to support academic instruction and Outcome-Based Education (OBE).
 
-* Diabetes dataset was loaded successfully.
-* Medical features were explored and visualized.
-* Dataset was divided into training and testing sets.
-* Gaussian Naive Bayes classifier was trained successfully.
-* Predictions were generated for unseen data.
-* Accuracy, confusion matrix, and classification report were obtained.
-* Probability-based predictions were analyzed successfully.
-
----
-
-## Advantages of Naive Bayes
-
-* Fast training and prediction.
-* Works well with medical datasets.
-* Handles large datasets efficiently.
-* Probability-based prediction.
-* Easy implementation.
+All credit for third-party datasets and educational resources belongs to their respective creators and copyright holders.
 
 ---
 
-## Limitations
+## **Course Information**
 
-* Assumes feature independence.
-* Performance decreases if features are highly correlated.
-* Less effective when independence assumption is violated.
-
----
-
-## Applications
-
-* Medical Diagnosis
-* Disease Prediction
-* Spam Email Detection
-* Sentiment Analysis
-* Document Classification
-* Fraud Detection
-* Recommendation Systems
+| Particular | Details |
+|---|---|
+| Course | Machine Learning |
+| Course Code | AD502 |
+| Academic Session | 2026–27 |
+| Department | Artificial Intelligence and Data Science |
+| Faculty | Dr. Rajesh Kumar |
+| Institute | PIEMR, Indore |
 
 ---
 
-## Conclusion
-
-The Gaussian Naive Bayes classifier was successfully implemented on the Diabetes Dataset for probabilistic classification. The model predicted diabetic outcomes with good accuracy and provided probability estimates for each prediction. The experiment demonstrated the effectiveness of Bayesian learning in healthcare analytics and medical diagnosis applications.
-
----
-
-## Outcome
-
-A probabilistic classification system was successfully developed using Gaussian Naive Bayes. The model accurately classified diabetic and non-diabetic patients and demonstrated how Bayesian learning can be applied to real-world healthcare datasets.
-
----
-
-## Viva Questions
-
-### Q1. What is Bayesian Learning?
-
-Bayesian Learning uses probability theory and Bayes' Theorem for prediction and classification.
-
-### Q2. What is Naive Bayes?
-
-Naive Bayes is a probabilistic classifier based on Bayes' Theorem.
-
-### Q3. Why is it called "Naive"?
-
-Because it assumes all features are independent of one another.
-
-### Q4. Why was GaussianNB used?
-
-Because the dataset contains continuous numerical features that can be modeled using a Gaussian distribution.
-
-### Q5. What is posterior probability?
-
-The probability of an event after observing evidence.
-
-### Q6. What is prior probability?
-
-The probability of an event before observing evidence.
-
-### Q7. What is likelihood in Bayes' Theorem?
-
-The probability of observing evidence given a particular class.
-
-### Q8. What is the advantage of probability-based prediction?
-
-It provides confidence levels for predictions, making decisions more interpretable.
-
-### Q9. Can Naive Bayes handle large datasets?
-
-Yes, Naive Bayes is computationally efficient and scales well to large datasets.
-
-### Q10. Give one real-world application of Naive Bayes.
-
-Spam email filtering is one of the most common applications of Naive Bayes classification.
-
-
-
-
+**Learn • Implement • Analyse • Innovate**
