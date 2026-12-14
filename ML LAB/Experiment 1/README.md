@@ -15,7 +15,7 @@ To implement data analysis, manipulation, visualization and preprocessing techni
 
 After completing this experiment, students will be able to:
 
-- Understand Pandas Series and DataFrames.
+- Explain Pandas Series and DataFrames.
 - Apply data importing, exporting, indexing and filtering techniques.
 - Analyse datasets using descriptive statistics and visualization.
 - Handle missing values and perform data cleaning.
@@ -88,7 +88,7 @@ Students can execute the notebook using:
 - [Jupyter Notebook](https://jupyter.org/)
 - [Google Colab](https://colab.research.google.com/)
 
-Execute all cells sequentially and observe the generated outputs.
+Execute all cells sequentially and analyse the generated outputs.
 
 ## **Practice Exercises**
 
@@ -120,7 +120,18 @@ Students will develop practical skills in exploring, cleaning, transforming and 
 - [Pandas Documentation](https://pandas.pydata.org/docs/)
 - [Matplotlib Documentation](https://matplotlib.org/stable/)
 - [Python Documentation](https://docs.python.org/3/)
-- [Dataset Source – Zero to Mastery Machine Learning](https://github.com/mrdbourke/zero-to-mastery-ml)
+
+## **Acknowledgement**
+
+This experiment is based on educational resources developed by **Daniel Bourke** for the **Zero to Mastery (ZTM) Machine Learning and Data Science course**.
+
+- **Original GitHub Repository:** [Zero to Mastery Machine Learning](https://github.com/mrdbourke/zero-to-mastery-ml)
+- **Original Author:** [Daniel Bourke](https://github.com/mrdbourke)
+- **Learning Platform:** [Zero to Mastery Academy](https://zerotomastery.io/)
+
+The learning outcomes, experiment documentation and supplementary practice exercises have been structured to support academic instruction and Outcome-Based Education (OBE).
+
+Credit for the original learning materials, source code, datasets and illustrations belongs to their respective creators.
 
 ---
 
@@ -138,4 +149,3 @@ Students will develop practical skills in exploring, cleaning, transforming and 
 ---
 
 **Learn • Implement • Analyse • Innovate**
-
