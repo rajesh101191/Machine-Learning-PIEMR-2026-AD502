@@ -1,6 +1,6 @@
 # Machine Learning Laboratory (AD502)
 
-## Experiment 06 – K-Nearest Neighbor (KNN) Classification
+## Experiment 04 – K-Nearest Neighbor (KNN) Classification
 
 ![Python](https://img.shields.io/badge/Python-3.x-blue)
 ![Scikit-learn](https://img.shields.io/badge/Library-Scikit--learn-orange)
@@ -64,8 +64,6 @@ The dataset contains customer demographic and purchasing information used to pre
 
 Place the dataset in the same directory as the Jupyter Notebook.
 
-Update the dataset loading path as follows:
-
 ```python
 df = pd.read_csv("Social_Network_Ads.csv")
 ```
@@ -114,7 +112,7 @@ flowchart TD
 | Learning Type | Supervised Learning |
 | Classification Type | Binary Classification |
 | Number of Neighbors (K) | 5 |
-| Distance Metric | Euclidean distance (default configuration) |
+| Distance Metric | Euclidean Distance |
 | Training Dataset | 60% |
 | Validation Dataset | 20% |
 | Testing Dataset | 20% |
@@ -124,8 +122,6 @@ flowchart TD
 | Evaluation Metrics | Accuracy, precision, recall and F1-score |
 
 ## **Performance Evaluation**
-
-The following metrics are used to evaluate the classification model.
 
 | Metric | Purpose |
 |---|---|
@@ -138,32 +134,30 @@ The following metrics are used to evaluate the classification model.
 
 ## **Practical Implementation**
 
-[Open Experiment 06 – Jupyter Notebook](./K%20Nearset%20Neighbor.ipynb)
+[Open Experiment 04 – Jupyter Notebook](./K%20Nearset%20Neighbor.ipynb)
 
 Students can execute the notebook using:
 
 - [Jupyter Notebook](https://jupyter.org/)
 - [Google Colab](https://colab.research.google.com/)
 
-Execute the cells sequentially and analyse the generated outputs.
+Execute all cells sequentially and analyse the generated outputs.
 
 ## **Expected Outputs**
 
 - Dataset information and missing value analysis
 - Model classification accuracy
-- Confusion matrix
-- Classification report
+- Confusion matrix and classification report
 - Actual versus predicted customer decisions
 - Customer purchase distribution bar chart
 - Age versus estimated salary scatter plot
 - Confusion matrix heatmap
-- Training dataset decision boundary
-- Testing dataset decision boundary
+- Training and testing dataset decision boundaries
 - Customer purchase prediction
 - Class-wise prediction probabilities
 - Exported prediction results (`knn_output.csv`)
 
-## **Real-Time Customer Prediction**
+## **Interactive Customer Prediction**
 
 The notebook allows students to enter new customer information:
 
@@ -180,7 +174,7 @@ The trained KNN model predicts whether the customer is likely to purchase the pr
 - Compare Euclidean and Manhattan distance metrics.
 - Evaluate model performance using the validation dataset.
 - Calculate and display the mean cross-validation accuracy.
-- Identify the optimal value of K.
+- Identify the optimal value of K using validation performance.
 - Predict purchasing behaviour for five new customers.
 - Analyse the effect of K on underfitting and overfitting.
 
@@ -205,6 +199,7 @@ Students will develop practical skills in implementing, evaluating and interpret
 - [Scikit-learn – StandardScaler](https://scikit-learn.org/stable/modules/generated/sklearn.preprocessing.StandardScaler.html)
 - [Scikit-learn – Classification Metrics](https://scikit-learn.org/stable/modules/model_evaluation.html)
 - [Pandas Documentation](https://pandas.pydata.org/docs/)
+- [NumPy Documentation](https://numpy.org/doc/stable/)
 - [Matplotlib Documentation](https://matplotlib.org/stable/)
 - [Seaborn Documentation](https://seaborn.pydata.org/)
 
@@ -214,7 +209,7 @@ The official documentation and open-source educational resources provided by the
 
 The experiment documentation, learning outcomes, visualizations and supplementary practice exercises have been structured to support academic instruction and Outcome-Based Education (OBE).
 
-Credit for third-party datasets and educational resources belongs to their respective creators and copyright holders.
+All credit for third-party datasets and educational resources belongs to their respective creators and copyright holders.
 
 ---
 
@@ -232,4 +227,3 @@ Credit for third-party datasets and educational resources belongs to their respe
 ---
 
 **Learn • Implement • Analyse • Innovate**
-
